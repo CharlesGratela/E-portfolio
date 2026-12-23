@@ -66,7 +66,7 @@ textarea {
 }
 
 .btn-primary {
-  @apply bg-sky-600 text-white shadow-lg shadow-sky-600/20 hover:bg-sky-700 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sky-500 dark:bg-sky-500 dark:shadow-sky-500/20 dark:hover:bg-sky-400 dark:focus-visible:ring-sky-400 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950;
+  @apply bg-sky-700 text-white shadow-lg shadow-sky-700/20 hover:bg-sky-800 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:shadow-sky-500/20 dark:hover:bg-sky-400 dark:focus-visible:ring-sky-400 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950;
 }
 
 .btn-secondary {
@@ -113,18 +113,21 @@ textarea {
   @apply bg-sky-100 text-sky-700 shadow-sm dark:bg-sky-950/60 dark:text-sky-300;
 }
 
-.stat-chip {
-  @apply rounded-2xl border border-white/20 bg-white/12 px-4 py-3 text-left shadow-lg shadow-slate-950/10 backdrop-blur-sm dark:border-white/10 dark:bg-white/5;
-}
-
-/* Flip card styles used by TechStack for a 3D flip effect */
+/* Flip card styles used by TechStack for a 3D flip effect.
+   Both faces share one grid cell, so a card is always tall enough for its longer side. */
 .flip-card {
   perspective: 1000px;
 }
+/* The ring goes on the whole card because the focused button faces away once it flips */
+.flip-card:has(button:focus-visible) {
+  border-radius: 28px;
+  outline: 2px solid var(--color-sky-500);
+  outline-offset: 4px;
+}
 .flip-card-inner {
-  position: relative;
-  width: 100%;
-  min-height: 200px;
+  display: grid;
+  height: 100%;
+  min-height: 280px;
   transform-style: preserve-3d;
   transition: transform 0.6s;
 }
@@ -133,40 +136,10 @@ textarea {
 }
 .flip-card-front,
 .flip-card-back {
-  position: relative;
-  width: 100%;
+  grid-area: 1 / 1;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 .flip-card-back {
-  position: absolute;
-  inset: 0;
   transform: rotateY(180deg);
-}
-
-/* Prevent overlap and make back content scrollable when long */
-.flip-card {
-  position: relative; /* contain absolute back side */
-  overflow: visible; /* allow shadow effects */
-}
-.flip-card-inner {
-  min-height: 280px; /* ensure reasonable height so front/back match */
-  transform-style: preserve-3d;
-}
-.flip-card-front,
-.flip-card-back {
-  min-height: 280px; /* match inner height to prevent collapse */
-}
-.flip-card-back {
-  overflow: auto; /* allow scrolling when content is taller than card */
-  -webkit-overflow-scrolling: touch;
-  max-height: 400px; /* prevent excessive height */
-}
-.flip-card-front.icon-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 0.75rem;
-  text-align: center;
 }

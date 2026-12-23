@@ -3,6 +3,7 @@ export interface Project {
   title: string
   description: string
   images: string[]
+  coverImage?: string
   demoVideoUrl?: string
   demoVideoLabel?: string
   tag?: string
@@ -17,6 +18,75 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 4,
+    title: 'BudgetFlow',
+    description:
+      'BudgetFlow is a mobile-first full-stack budget tracking application focused on helping users manage transactions, savings, recurring expenses, and financial insights in a single platform.',
+    images: [],
+    coverImage: '/images/projects/budgetflow/dashboard.jpg',
+    demoVideoUrl: '/videos/budgetflow-demo.mp4',
+    demoVideoLabel: 'Product walkthrough',
+    tag: 'Finance product',
+    technologies: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS', 'shadcn/ui'],
+    roleSummary: 'Built BudgetFlow as a mobile-first finance product, shaping both the frontend experience and the backend data flows that power budgeting and analytics.',
+    contributions: [
+      'Developed the frontend with React and TypeScript for a responsive, app-like budgeting experience.',
+      'Integrated Supabase for backend and database workflows across transactions, budgeting, and user settings.',
+      'Designed the UI with a mobile-first approach using Tailwind CSS and shadcn/ui.',
+      'Handled state and data flows for analytics, savings goals, recurring transactions, and budget tracking.',
+      'Implemented personalization features such as user preferences, alerts, and default landing behavior.',
+    ],
+    features: [
+      'Income and expense tracking',
+      'Analytics dashboard',
+      'Custom categories',
+      'Monthly budget goals',
+      'Budget rollover',
+      'Recurring transactions',
+      'Savings goals',
+      'User preferences and alert settings',
+    ],
+    spotlights: ['Mobile-first product thinking', 'Recurring budgets + savings workflows', 'Frontend and backend shaped together'],
+    growth:
+      'This project strengthened my skills in full-stack development, product thinking, mobile-first design, and building scalable feature flows from database schema to frontend experience.',
+    githubUrl: 'https://github.com/CharlesGratela/BudgetTrackingApp',
+    liveUrl: 'https://budget-tracking-app-sage.vercel.app',
+  },
+  {
+    id: 5,
+    title: 'NxtDate',
+    description:
+      'NxtDate is a dating app that uses AI to suggest compatible people and lets matches chat in real time. It covers the whole flow, from sign-up and profiles to swiping, matching, messaging, and moderation.',
+    images: [
+      '/images/projects/nxtdate/landing.jpg',
+      '/images/projects/nxtdate/sign-in.jpg',
+    ],
+    coverImage: '/images/projects/nxtdate/cover.jpg',
+    tag: 'AI dating app',
+    technologies: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI API', 'Tailwind CSS', 'Web Push'],
+    roleSummary: 'Built the full app, from the Supabase database and matching logic to the Next.js interface.',
+    contributions: [
+      'Ranked suggested profiles by combining OpenAI embeddings with collaborative filtering based on swipes.',
+      'Built real-time chat and match updates with Supabase Realtime.',
+      'Added web push notifications for new likes, matches, and messages.',
+      'Protected profiles, swipes, matches, and messages with Supabase Auth and row-level security.',
+      'Created blocking, reporting, and an admin page for reviewing reports.',
+    ],
+    features: [
+      'Swipe discovery',
+      'Age and distance filters',
+      'AI-ranked suggestions',
+      'Real-time chat',
+      'Push notifications',
+      'Conversation starters',
+      'Blocking and reporting',
+      'Moderation dashboard',
+    ],
+    spotlights: ['AI-ranked matches', 'Real-time chat and alerts', 'Block and report tools'],
+    githubUrl: 'https://github.com/CharlesGratela/LoveConnect',
+    liveUrl: 'https://nxtdate.vercel.app',
+  },
   {
     id: 1,
     title: 'PigConnect',
@@ -40,6 +110,7 @@ export const projects: Project[] = [
       'Developed marketplace and farm management flows for farmers and buyers.',
       'Integrated analytics and recommendation-driven features to support operational decisions.',
       'Connected mapping, weather, and backend services to enrich the platform experience.',
+      'Deployed and maintained the system on cloud infrastructure.',
     ],
     features: [
       'Farmer and buyer dashboards',
@@ -95,37 +166,5 @@ export const projects: Project[] = [
     ],
     features: ['Pet listing', 'Add pet flow', 'Update pet flow', 'Delete pet workflow'],
     spotlights: ['Solid CRUD fundamentals', 'Database-connected forms', 'Practical entry point into full-stack workflows'],
-  },
-  {
-    id: 4,
-    title: 'BudgetFlow',
-    description:
-      'BudgetFlow is a mobile-first full-stack budget tracking application focused on helping users manage transactions, savings, recurring expenses, and financial insights in a single platform.',
-    images: [],
-    demoVideoUrl: '/videos/budgetflow-demo.mp4',
-    demoVideoLabel: 'Product walkthrough',
-    tag: 'Finance product',
-    technologies: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS', 'shadcn/ui'],
-    roleSummary: 'Built BudgetFlow as a mobile-first finance product, shaping both the frontend experience and the backend data flows that power budgeting and analytics.',
-    contributions: [
-      'Developed the frontend with React and TypeScript for a responsive, app-like budgeting experience.',
-      'Integrated Supabase for backend and database workflows across transactions, budgeting, and user settings.',
-      'Designed the UI with a mobile-first approach using Tailwind CSS and shadcn/ui.',
-      'Handled state and data flows for analytics, savings goals, recurring transactions, and budget tracking.',
-      'Implemented personalization features such as user preferences, alerts, and default landing behavior.',
-    ],
-    features: [
-      'Income and expense tracking',
-      'Analytics dashboard',
-      'Custom categories',
-      'Monthly budget goals',
-      'Budget rollover',
-      'Recurring transactions',
-      'Savings goals',
-      'User preferences and alert settings',
-    ],
-    spotlights: ['Mobile-first product thinking', 'Recurring budgets + savings workflows', 'Frontend and backend shaped together'],
-    growth:
-      'This project strengthened my skills in full-stack development, product thinking, mobile-first design, and building scalable feature flows from database schema to frontend experience.',
   },
 ]

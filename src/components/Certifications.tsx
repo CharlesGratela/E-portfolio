@@ -5,7 +5,7 @@ import { useModalBehavior } from '../hooks/useModalBehavior'
 
 function Certifications() {
   const [selectedCert, setSelectedCert] = useState<number | null>(null)
-  useModalBehavior(selectedCert !== null, () => setSelectedCert(null))
+  const dialogRef = useModalBehavior(selectedCert !== null, () => setSelectedCert(null))
 
   return (
     <section id="certifications" className="section-shell py-24">
@@ -22,14 +22,13 @@ function Certifications() {
           {certifications.map((cert, index) => (
             <div 
               key={index}
-              className="surface-card overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
-              onClick={() => setSelectedCert(index)}
+              className="surface-card group relative overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
               <div className="relative h-64 bg-gray-200 dark:bg-gray-600 overflow-hidden">
-                <img 
-                  src={cert.image} 
+                <img
+                  src={cert.image}
                   alt={cert.title}
-                  className="w-full h-full object-contain hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute left-4 top-4 rounded-full bg-slate-950/75 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
                   {cert.issuer}
@@ -40,6 +39,12 @@ function Certifications() {
                 <p className="text-gray-600 dark:text-gray-300 mb-2">{cert.issuer}</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400">{cert.date}</p>
               </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(index)}
+                aria-label={`View ${cert.title} certificate`}
+                className="absolute inset-0 cursor-pointer rounded-[27px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-sky-400"
+              />
             </div>
           ))}
         </MobileCarousel>
@@ -50,7 +55,7 @@ function Certifications() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
             onClick={() => setSelectedCert(null)}
           >
-            <div className="surface-card relative max-w-4xl w-full overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="certification-modal-title">
+            <div ref={dialogRef} tabIndex={-1} className="surface-card relative max-h-[90vh] max-w-4xl w-full overflow-y-auto outline-none" role="dialog" aria-modal="true" aria-labelledby="certification-modal-title">
               <button 
                 onClick={() => setSelectedCert(null)}
                 className="focus-ring absolute right-4 top-4 z-10 rounded-full bg-white p-2 shadow-lg hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600"

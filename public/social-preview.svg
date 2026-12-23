@@ -10,17 +10,17 @@
     <path d="M141 144H194V158H157V169H188C202.359 169 214 180.641 214 195V210H161C146.641 210 135 198.359 135 184V150C135 146.686 137.686 144 141 144Z" fill="#F8FAFC"/>
     <circle cx="206" cy="147" r="14" fill="#FB923C"/>
   </g>
-  <text x="90" y="332" fill="#7DD3FC" font-family="Sora, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="6">FULL-STACK DEVELOPER PORTFOLIO</text>
-  <text x="90" y="404" fill="#F8FAFC" font-family="Sora, Arial, sans-serif" font-size="68" font-weight="800">Charles Gratela</text>
-  <text x="90" y="464" fill="#CBD5E1" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="500">Backend-focused builds, mobile-first products, and</text>
-  <text x="90" y="504" fill="#CBD5E1" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="500">practical full-stack case studies with React, TypeScript, and Supabase.</text>
+  <text x="90" y="318" fill="#7DD3FC" font-family="Sora, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="6">FULL-STACK DEVELOPER PORTFOLIO</text>
+  <text x="90" y="390" fill="#F8FAFC" font-family="Sora, Arial, sans-serif" font-size="68" font-weight="800">Charles Gratela</text>
+  <text x="90" y="444" fill="#CBD5E1" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="500">Backend-focused builds, mobile-first products, and</text>
+  <text x="90" y="482" fill="#CBD5E1" font-family="Manrope, Arial, sans-serif" font-size="28" font-weight="500">practical full-stack case studies with React, TypeScript, and Supabase.</text>
   <g>
-    <rect x="90" y="534" width="190" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.14)"/>
-    <text x="123" y="562" fill="#F8FAFC" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="700">React + TypeScript</text>
-    <rect x="295" y="534" width="164" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.14)"/>
-    <text x="341" y="562" fill="#F8FAFC" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="700">Supabase</text>
-    <rect x="474" y="534" width="170" height="44" rx="22" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.14)"/>
-    <text x="519" y="562" fill="#F8FAFC" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="700">Mobile-First UI</text>
+    <rect x="90" y="508" width="232" height="40" rx="20" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="206" y="535" text-anchor="middle" fill="#F8FAFC" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="700">React + TypeScript</text>
+    <rect x="338" y="508" width="142" height="40" rx="20" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="409" y="535" text-anchor="middle" fill="#F8FAFC" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="700">Supabase</text>
+    <rect x="496" y="508" width="196" height="40" rx="20" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="594" y="535" text-anchor="middle" fill="#F8FAFC" font-family="Manrope, Arial, sans-serif" font-size="20" font-weight="700">Mobile-First UI</text>
   </g>
   <defs>
     <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(998 74) rotate(124.403) scale(701.133 1057.03)">

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AiWorkflow from './AiWorkflow'
 import MobileCarousel from './MobileCarousel'
 import { 
   SiLaravel, 
@@ -34,7 +35,7 @@ function TechStack() {
       iconColor: "#0078D4",
       skills: [
         { name: "Laravel", level: "Proficient", icon: SiLaravel, color: "#FF2D20" },
-        { name: "Express.js", level: "Working Knowledge", icon: SiExpress, color: "#000000" },
+        { name: "Express.js", level: "Working Knowledge", icon: SiExpress, color: "currentColor" },
         { name: "Node.js", level: "Working Knowledge", icon: SiNodedotjs, color: "#339933" },
         { name: "Supabase", level: "Working Knowledge", icon: SiSupabase, color: "#3ECF8E" },
         { name: "RESTful APIs", level: "Experienced", icon: FaServer, color: "#0078D4" }
@@ -72,7 +73,7 @@ function TechStack() {
         { name: "MongoDB", level: "Proficient", icon: SiMongodb, color: "#47A248" },
         { name: "PostgreSQL", level: "Proficient", icon: SiPostgresql, color: "#4169E1" },
         { name: "Supabase Database", level: "Working Knowledge", icon: SiSupabase, color: "#3ECF8E" },
-        { name: "JSON", level: "Proficient", icon: SiJson, color: "#000000" }
+        { name: "JSON", level: "Proficient", icon: SiJson, color: "currentColor" }
       ]
     },
     {
@@ -92,7 +93,7 @@ function TechStack() {
       icon: SiGit,
       iconColor: "#F05032",
       skills: [
-        { name: "GitHub", level: "Proficient", icon: SiGithub, color: "#181717" },
+        { name: "GitHub", level: "Proficient", icon: SiGithub, color: "currentColor" },
         { name: "GitLab", level: "Proficient", icon: SiGitlab, color: "#FC6D26" },
         { name: "Sourcetree", level: "Proficient", icon: SiSourcetree, color: "#0052CC" }
       ]
@@ -128,56 +129,59 @@ function TechStack() {
         </div>
         
         <MobileCarousel className="mt-12">
-          {techCategories.map((category, categoryIndex) => (
-            <div key={categoryIndex} className={`flip-card ${flippedIndex === categoryIndex ? 'flipped' : ''}`}>
-              <div className="flip-card-inner">
-                {/* Front */}
-                <div
-                  className="flip-card-front icon-center surface-card p-6 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
-                  onClick={() => setFlippedIndex(flippedIndex === categoryIndex ? null : categoryIndex)}
-                >
-                  {(() => {
-                    const CategoryIcon = category.icon
-                    return (
-                      <>
-                        <CategoryIcon className="w-16 h-16 mb-3" style={{ color: category.iconColor }} />
-                        <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
-                          {category.title}
-                        </h3>
-                      </>
-                    )
-                  })()}
-                </div>
+          {techCategories.map((category, categoryIndex) => {
+            const CategoryIcon = category.icon
+            const isFlipped = flippedIndex === categoryIndex
 
-                {/* Back */}
-                <div
-                  className="flip-card-back surface-card p-6 cursor-pointer"
-                  onClick={() => setFlippedIndex(null)}
-                >
-                  <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
-                    {category.title} Details
+            return (
+              <div key={categoryIndex} className={`flip-card ${isFlipped ? 'flipped' : ''}`}>
+                <div className="flip-card-inner">
+                  {/* Front */}
+                  <h3 className="flip-card-front">
+                    <button
+                      type="button"
+                      aria-expanded={isFlipped}
+                      onClick={() => setFlippedIndex(isFlipped ? null : categoryIndex)}
+                      className="surface-card flex h-full w-full cursor-pointer flex-col items-center justify-center gap-3 p-6 text-center text-xl font-semibold text-gray-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline-none dark:text-gray-100"
+                    >
+                      <CategoryIcon className="w-16 h-16 mb-3" style={{ color: category.iconColor }} />
+                      {category.title}
+                    </button>
                   </h3>
-                  <div className="space-y-3">
-                    {category.skills.map((skill, skillIndex) => {
-                      const Icon = skill.icon
-                      return (
-                        <div key={skillIndex} className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <Icon className="text-2xl shrink-0" style={{ color: skill.color }} />
-                            <span className="text-gray-700 dark:text-gray-300 font-medium">{skill.name}</span>
+
+                  {/* Back */}
+                  <div
+                    className="flip-card-back surface-card p-6 cursor-pointer"
+                    aria-hidden={!isFlipped}
+                    onClick={() => setFlippedIndex(null)}
+                  >
+                    <h3 className="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-100 border-b border-gray-200 dark:border-gray-700 pb-2">
+                      {category.title} Details
+                    </h3>
+                    <div className="space-y-3">
+                      {category.skills.map((skill, skillIndex) => {
+                        const Icon = skill.icon
+                        return (
+                          <div key={skillIndex} className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                              <Icon className="text-2xl shrink-0" style={{ color: skill.color }} />
+                              <span className="text-gray-700 dark:text-gray-300 font-medium">{skill.name}</span>
+                            </div>
+                            <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getLevelColor(skill.level)}`}>
+                              {skill.level}
+                            </span>
                           </div>
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getLevelColor(skill.level)}`}>
-                            {skill.level}
-                          </span>
-                        </div>
-                      )
-                    })}
+                        )
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </MobileCarousel>
+
+        <AiWorkflow />
 
         {/* Additional Skills Section */}
         <div className="surface-card mt-16 p-8">

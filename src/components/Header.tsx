@@ -3,6 +3,7 @@ import { useTheme } from '../contexts/useTheme'
 
 const navItems = [
   { id: 'home', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
   { id: 'tech-stack', label: 'Tech Stack' },
   { id: 'projects', label: 'Projects' },
   { id: 'certifications', label: 'Certifications' },
@@ -19,20 +20,18 @@ function Header() {
       .map((item) => document.getElementById(item.id))
       .filter((section): section is HTMLElement => section !== null)
 
+    // The margins shrink the viewport to a line 45% down the screen, and the section crossing it is active.
+    // A visible-ratio threshold doesn't work here because sections are much taller than the screen.
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        // On a busy page one callback can carry several crossings, and only the latest still applies.
+        const crossing = entries.filter((entry) => entry.isIntersecting).at(-1)
 
-        if (visibleEntry?.target.id) {
-          setActiveSection(visibleEntry.target.id)
+        if (crossing) {
+          setActiveSection(crossing.target.id)
         }
       },
-      {
-        rootMargin: '-35% 0px -45% 0px',
-        threshold: [0.2, 0.45, 0.7],
-      },
+      { rootMargin: '-45% 0px -55% 0px' },
     )
 
     sections.forEach((section) => observer.observe(section))
@@ -68,7 +67,7 @@ function Header() {
           </span>
         </a>
 
-        <div className="hidden items-center gap-2 rounded-full border border-white/60 bg-white/80 p-2 shadow-lg shadow-slate-900/5 backdrop-blur md:flex dark:border-slate-800/80 dark:bg-slate-900/85">
+        <div className="hidden items-center gap-2 rounded-full border border-white/60 bg-white/80 p-2 shadow-lg shadow-slate-900/5 backdrop-blur lg:flex dark:border-slate-800/80 dark:bg-slate-900/85">
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -88,7 +87,7 @@ function Header() {
           </button>
         </div>
 
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           <button
             onClick={toggleTheme}
             className="focus-ring rounded-full border border-slate-200 bg-white p-3 hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-900"
@@ -112,7 +111,7 @@ function Header() {
       </div>
 
       {isMenuOpen && (
-        <div id="mobile-navigation" className="border-t border-white/60 bg-white/90 px-5 pb-5 pt-3 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 md:hidden">
+        <div id="mobile-navigation" className="border-t border-white/60 bg-white/90 px-5 pb-5 pt-3 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 lg:hidden">
           <div className="surface-card flex flex-col gap-2 p-3">
             {navItems.map((item) => (
               <a

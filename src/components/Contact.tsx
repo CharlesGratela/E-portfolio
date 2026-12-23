@@ -3,6 +3,16 @@ import type { FormEvent } from 'react'
 
 const contactEmail = 'charlesgratela247@gmail.com';
 
+const outlineButtonClass = 'focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 font-semibold text-slate-700 hover:-translate-y-0.5 hover:border-sky-200 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-800 dark:hover:text-sky-300'
+
+type CopyStatus = 'idle' | 'copied' | 'failed'
+
+const messageCopyLabels: Record<CopyStatus, string> = {
+  idle: 'Copy Message',
+  copied: 'Message Copied',
+  failed: 'Could Not Copy',
+}
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -11,26 +21,22 @@ function Contact() {
     message: ''
   })
 
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle')
+  const [messageCopyStatus, setMessageCopyStatus] = useState<CopyStatus>('idle')
+  const [isDraftOpened, setIsDraftOpened] = useState(false)
+
+  const emailBody = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    
+
     // Create mailto link with form data
-    const mailtoLink = `mailto:${contactEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`
-    
-    // Open default email client
+    const mailtoLink = `mailto:${contactEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(emailBody)}`
+
+    // Open default email client. The form stays filled in because nothing is sent yet,
+    // and a visitor without an email app would otherwise lose their message.
     window.location.href = mailtoLink
-    
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      subject: '',
-      message: ''
-    })
+    setIsDraftOpened(true)
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -40,16 +46,16 @@ function Contact() {
     })
   }
 
-  const handleCopyEmail = async () => {
+  const copyText = async (text: string, setStatus: (status: CopyStatus) => void) => {
     try {
-      await navigator.clipboard.writeText(contactEmail)
-      setCopyStatus('copied')
+      await navigator.clipboard.writeText(text)
+      setStatus('copied')
     } catch {
-      setCopyStatus('failed')
+      setStatus('failed')
     }
 
     window.setTimeout(() => {
-      setCopyStatus('idle')
+      setStatus('idle')
     }, 2500)
   }
 
@@ -76,7 +82,7 @@ function Contact() {
                 <a href={`mailto:${contactEmail}`} className="btn btn-primary">
                   Email Me Directly
                 </a>
-                <button type="button" onClick={handleCopyEmail} className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 font-semibold text-slate-700 hover:-translate-y-0.5 hover:border-sky-200 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-800 dark:hover:text-sky-300">
+                <button type="button" onClick={() => copyText(contactEmail, setCopyStatus)} className={outlineButtonClass}>
                   Copy Email
                 </button>
               </div>
@@ -130,7 +136,7 @@ function Contact() {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                 </svg>
-                <span>{contactEmail}</span>
+                <span className="wrap-anywhere">{contactEmail}</span>
               </div>
               
               <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
@@ -145,9 +151,12 @@ function Contact() {
           <div className="surface-card p-8">
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
-                <input 
+                <label htmlFor="contact-name" className="sr-only">Your Name</label>
+                <input
+                  id="contact-name"
                   type="text"
                   name="name"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your Name" 
@@ -156,9 +165,12 @@ function Contact() {
                 />
               </div>
               <div>
-                <input 
+                <label htmlFor="contact-email" className="sr-only">Your Email</label>
+                <input
+                  id="contact-email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Your Email" 
@@ -167,7 +179,9 @@ function Contact() {
                 />
               </div>
               <div>
-                <input 
+                <label htmlFor="contact-subject" className="sr-only">Subject</label>
+                <input
+                  id="contact-subject"
                   type="text"
                   name="subject"
                   value={formData.subject}
@@ -178,7 +192,9 @@ function Contact() {
                 />
               </div>
               <div>
+                <label htmlFor="contact-message" className="sr-only">Your Message</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -189,6 +205,20 @@ function Contact() {
                 ></textarea>
               </div>
               <button type="submit" className="btn btn-primary w-full">Send Message</button>
+              <p role="status" className="text-sm wrap-anywhere text-gray-600 dark:text-gray-400">
+                {isDraftOpened
+                  ? `Your email app should now be open. If it isn't, copy your message and send it to ${contactEmail}.`
+                  : 'This opens your email app with your message ready to send.'}
+              </p>
+              {isDraftOpened && (
+                <button
+                  type="button"
+                  onClick={() => copyText(`Subject: ${formData.subject}\n${emailBody}`, setMessageCopyStatus)}
+                  className={outlineButtonClass}
+                >
+                  {messageCopyLabels[messageCopyStatus]}
+                </button>
+              )}
             </form>
           </div>
         </div>

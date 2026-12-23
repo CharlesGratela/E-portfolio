@@ -4,26 +4,30 @@ import MobileCarousel from './MobileCarousel'
 import { projects, type Project } from '../data/projects'
 import { useModalBehavior } from '../hooks/useModalBehavior'
 
+function ProjectLinks({ project, className = '' }: { project: Project; className?: string }) {
+  if (!project.liveUrl && !project.githubUrl) return null
+
+  const linkClass = 'focus-ring rounded-full font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300'
+
+  return (
+    <div className={`flex gap-4 ${className}`}>
+      {project.liveUrl && (
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Live Demo of ${project.title}`} className={linkClass}>
+          Live Demo
+        </a>
+      )}
+      {project.githubUrl && (
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub code for ${project.title}`} className={linkClass}>
+          GitHub
+        </a>
+      )}
+    </div>
+  )
+}
+
 function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [touchStart, setTouchStart] = useState(0)
-  const [touchEnd, setTouchEnd] = useState(0)
-
-  useModalBehavior(selectedProject !== null, () => setSelectedProject(null))
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientX)
-  }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX)
-  }
-
-  const handleTouchEnd = (project: Project) => {
-    if (Math.abs(touchStart - touchEnd) < 10) {
-      setSelectedProject(project)
-    }
-  }
+  const dialogRef = useModalBehavior(selectedProject !== null, () => setSelectedProject(null))
 
   return (
     <section id="projects" className="section-shell py-24">
@@ -41,29 +45,13 @@ function Projects() {
             <div
               key={project.id}
               className="surface-card overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={() => handleTouchEnd(project)}
             >
-              <div className="relative h-52 cursor-pointer overflow-hidden group" onClick={() => setSelectedProject(project)}>
-                {project.demoVideoUrl ? (
-                  <video
-                    src={project.demoVideoUrl}
-                    className="h-full w-full object-cover bg-gray-100 transition-transform duration-300 group-hover:scale-105 dark:bg-gray-600"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={`${project.title} demo preview`}
-                  />
-                ) : (
-                  <img
-                    src={project.images[0]}
-                    alt={project.title}
-                    className="h-full w-full object-contain bg-gray-100 transition-transform duration-300 group-hover:scale-105 dark:bg-gray-600"
-                  />
-                )}
+              <div className="relative h-52 overflow-hidden group">
+                <img
+                  src={project.coverImage ?? project.images[0]}
+                  alt={project.title}
+                  className={`h-full w-full bg-gray-100 transition-transform duration-300 group-hover:scale-105 dark:bg-gray-600 ${project.coverImage ? 'object-cover' : 'object-contain'}`}
+                />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
                 <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/55 via-slate-950/25 to-transparent" />
@@ -86,10 +74,17 @@ function Projects() {
                     <h3 className="text-2xl font-semibold text-white">{project.title}</h3>
                     <p className="mt-1 text-sm text-slate-200">Tap to explore the project story</p>
                   </div>
-                  <span className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">
+                  <span className="shrink-0 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">
                     {project.demoVideoUrl ? 'View Demo' : 'View Gallery'}
                   </span>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`View ${project.title} details`}
+                  className="absolute inset-0 cursor-pointer rounded-t-[27px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-sky-400"
+                />
               </div>
 
               <div className="p-6">
@@ -114,18 +109,7 @@ function Projects() {
                   ))}
                 </div>
 
-                <div className="flex gap-4">
-                  {project.githubUrl && (
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="focus-ring rounded-full text-blue-600 font-medium transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
-                      GitHub
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="focus-ring rounded-full text-blue-600 font-medium transition-colors hover:text-blue-700">
-                      Live Demo
-                    </a>
-                  )}
-                </div>
+                <ProjectLinks project={project} />
               </div>
             </div>
           ))}
@@ -134,7 +118,7 @@ function Projects() {
 
       {selectedProject && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-5 backdrop-blur-sm" onClick={() => setSelectedProject(null)}>
-          <div className="surface-card relative max-h-[90vh] w-full max-w-4xl overflow-y-auto p-8" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+          <div ref={dialogRef} tabIndex={-1} className="surface-card relative max-h-[90vh] w-full max-w-4xl overflow-y-auto p-8 outline-none" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
             <button
               className="focus-ring absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-xl text-gray-500 hover:text-gray-700 dark:border-slate-700 dark:bg-slate-900 dark:text-gray-400 dark:hover:text-gray-200"
               onClick={() => setSelectedProject(null)}
@@ -144,6 +128,7 @@ function Projects() {
             </button>
             <h3 id="project-modal-title" className="mb-4 text-2xl font-semibold text-gray-800 dark:text-gray-100">{selectedProject.title}</h3>
             <p className="mb-6 leading-relaxed text-gray-600 dark:text-gray-300">{selectedProject.description}</p>
+            <ProjectLinks project={selectedProject} className="mb-6" />
             {selectedProject.roleSummary && (
               <div className="mb-6 rounded-2xl bg-gray-50 p-4 dark:bg-gray-700/60">
                 <h4 className="mb-2 text-lg font-semibold text-gray-800 dark:text-gray-100">My Role</h4>
@@ -152,7 +137,7 @@ function Projects() {
             )}
             {selectedProject.demoVideoUrl && (
               <div className="mb-6 overflow-hidden rounded-2xl bg-gray-950 shadow-lg">
-                <video src={selectedProject.demoVideoUrl} className="w-full max-h-[700px] bg-black" controls playsInline preload="metadata">
+                <video src={selectedProject.demoVideoUrl} poster={selectedProject.coverImage} className="aspect-[1252/720] w-full max-h-[700px] bg-black" controls playsInline preload="none">
                   Your browser does not support the video tag.
                 </video>
               </div>

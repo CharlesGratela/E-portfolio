@@ -27,9 +27,11 @@ function ImageCarousel({ images, projectName }: ImageCarouselProps) {
   return (
     <div className="my-4">
       <div className="relative flex items-center justify-center min-h-[400px]">
-        <button 
-          className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/70 transition-colors z-10"
+        <button
+          type="button"
+          className="focus-ring absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/70 transition-colors z-10"
           onClick={prevImage}
+          aria-label="Previous image"
         >
           &#8249;
         </button>
@@ -48,9 +50,11 @@ function ImageCarousel({ images, projectName }: ImageCarouselProps) {
           </div>
         </div>
         
-        <button 
-          className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/70 transition-colors z-10"
+        <button
+          type="button"
+          className="focus-ring absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-black/70 transition-colors z-10"
           onClick={nextImage}
+          aria-label="Next image"
         >
           &#8250;
         </button>
@@ -60,10 +64,12 @@ function ImageCarousel({ images, projectName }: ImageCarouselProps) {
         {images.map((_, index) => (
           <button
             key={index}
-            className={`w-3 h-3 rounded-full transition-colors ${
+            type="button"
+            className={`focus-ring w-3 h-3 rounded-full transition-colors ${
               index === currentIndex ? 'bg-blue-600' : 'bg-gray-300 hover:bg-gray-400'
             }`}
             onClick={() => goToImage(index)}
+            aria-label={`Show image ${index + 1}`}
           />
         ))}
       </div>

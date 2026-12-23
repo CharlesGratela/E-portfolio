@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Experience from './components/Experience'
 import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 import Certifications from './components/Certifications'
@@ -10,6 +11,7 @@ function App() {
     <div className="relative overflow-x-hidden">
       <Header />
       <Hero />
+      <Experience />
       <TechStack />
       <Projects />
       <Certifications />
